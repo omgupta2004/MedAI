@@ -1,0 +1,46 @@
+import type { AssessRiskAndGiveAdviceOutput } from "@/ai/flows/assess-risk-and-give-advice";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AlertTriangle, BookMarked, FlaskConical, ShieldCheck, Stethoscope } from "lucide-react";
+import { ResultSection } from "./result-section";
+
+interface DiagnosisResultProps {
+  data: AssessRiskAndGiveAdviceOutput;
+}
+
+export function DiagnosisResult({ data }: DiagnosisResultProps) {
+  return (
+    <Card className="w-full animate-in fade-in duration-500">
+      <CardHeader>
+        <CardTitle className="font-headline text-2xl">Your MedAi Consult Results</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <Alert variant="destructive" className="bg-destructive/10 border-destructive/50 text-destructive">
+          <AlertTriangle className="h-4 w-4 !text-destructive" />
+          <AlertTitle className="font-bold">Important Disclaimer</AlertTitle>
+          <AlertDescription>
+            {data.disclaimer}
+          </AlertDescription>
+        </Alert>
+
+        <ResultSection
+          icon={<Stethoscope className="text-primary" />}
+          title="Probable Diagnosis / Differential Diagnoses"
+          content={data.diagnosis}
+        />
+
+        <ResultSection
+          icon={<ShieldCheck className="text-primary" />}
+          title="Risk Assessment"
+          content={data.riskAssessment}
+        />
+
+        <ResultSection
+          icon={<BookMarked className="text-primary" />}
+          title="Recommended Next Steps & Advice"
+          content={data.recommendedNextSteps}
+        />
+      </CardContent>
+    </Card>
+  );
+}
