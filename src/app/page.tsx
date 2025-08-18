@@ -1,26 +1,14 @@
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Stethoscope, Lightbulb, ShieldCheck, HeartPulse } from 'lucide-react';
+import { AppHeader } from '@/components/med-ai/header';
 
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <header className="bg-primary text-primary-foreground shadow-md">
-        <div className="container mx-auto flex items-center justify-between p-4">
-          <div className="flex items-center gap-3">
-            <Stethoscope className="h-8 w-8 text-white" />
-            <h1 className="text-2xl font-bold tracking-tight text-white font-headline">
-              MedAi Consult
-            </h1>
-          </div>
-          <nav>
-            <Link href="/diagnosis">
-              <Button variant="secondary">Get Diagnosis</Button>
-            </Link>
-          </nav>
-        </div>
-      </header>
+      <AppHeader />
 
       <main className="flex-1">
         {/* Hero Section */}
@@ -104,7 +92,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="py-4 text-center text-sm text-muted-foreground bg-background text-primary">
+      <footer className="py-4 text-center text-sm text-muted-foreground bg-background text-primary print-hidden">
         © {new Date().getFullYear()} MedAi Consult. All rights reserved.
       </footer>
     </div>
