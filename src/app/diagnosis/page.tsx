@@ -44,11 +44,11 @@ export default function DiagnosisPage() {
       <AppHeader />
       <main className="flex-1 container mx-auto p-4 md:p-8 space-y-8">
         <PatientForm onSubmit={handleFormSubmit} isLoading={isLoading} />
-        <div ref={resultsRef}>
+        <div ref={resultsRef} className="printable-area">
           {result && <DiagnosisResult data={result} />}
         </div>
       </main>
-      <footer className="py-4 text-center text-sm text-muted-foreground">
+      <footer className="py-4 text-center text-sm text-muted-foreground print:hidden">
         © {new Date().getFullYear()} MedAi Consult. All rights reserved.
       </footer>
     </div>

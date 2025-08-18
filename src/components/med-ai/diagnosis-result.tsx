@@ -1,7 +1,8 @@
 import type { AssessRiskAndGiveAdviceOutput } from "@/ai/flows/assess-risk-and-give-advice";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { AlertTriangle, BookMarked, FlaskConical, ShieldCheck, Stethoscope } from "lucide-react";
+import { AlertTriangle, BookMarked, Printer, ShieldCheck, Stethoscope } from "lucide-react";
 import { ResultSection } from "./result-section";
 
 interface DiagnosisResultProps {
@@ -9,10 +10,18 @@ interface DiagnosisResultProps {
 }
 
 export function DiagnosisResult({ data }: DiagnosisResultProps) {
+  const handlePrint = () => {
+    window.print();
+  };
+
   return (
     <Card className="w-full animate-in fade-in duration-500">
-      <CardHeader>
+      <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="font-headline text-2xl">Your MedAi Consult Results</CardTitle>
+        <Button variant="outline" size="icon" onClick={handlePrint} className="print:hidden">
+          <Printer className="h-4 w-4" />
+          <span className="sr-only">Print Results</span>
+        </Button>
       </CardHeader>
       <CardContent className="space-y-6">
         <Alert variant="destructive" className="bg-destructive/10 border-destructive/50 text-destructive">
