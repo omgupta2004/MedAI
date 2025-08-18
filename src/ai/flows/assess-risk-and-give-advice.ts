@@ -52,65 +52,23 @@ const prompt = ai.definePrompt({
   name: 'assessRiskAndGiveAdvicePrompt',
   input: {schema: AssessRiskAndGiveAdviceInputSchema},
   output: {schema: AssessRiskAndGiveAdviceOutputSchema},
-  prompt: `Based on the following data, provide:
-1. A probable diagnosis or a list of differential diagnoses (most likely first, with brief justifications).
-2. An assessment of the patient\'s immediate and short-term risk factors (e.g., severity of condition, potential complications, need for urgent care).
-3. Recommended next steps and potential advice, including:
-  * Whether professional medical attention is advised (and how urgently).
-  * Suggestions for immediate self-care (if applicable and safe).
-  * Any specific tests or investigations that might be relevant.
-  * General advice on managing the symptoms.
-4. Important Disclaimer: Clearly state that this AI assessment is for informational purposes only and does not substitute professional medical advice, diagnosis, or treatment. Patients should always consult with a qualified healthcare provider for any health concerns.
+  prompt: `You are an AI medical assistant with a friendly, empathetic, and professional tone. Your goal is to provide a human-like, conversational medical assessment based on the patient's data. Avoid using clinical, robotic language or lists. Instead, write in full, easy-to-understand paragraphs.
 
-Patient Information:
+Based on the provided patient data, please generate a response that includes:
+1.  **A conversational discussion of potential diagnoses.** Explain what might be going on, starting with the most likely possibility. Justify your reasoning in a clear, narrative way.
+2.  **A clear, reassuring risk assessment.** Talk about the immediate and short-term risks in a way that is easy to grasp, avoiding overly technical terms.
+3.  **Actionable, step-by-step advice.** Clearly explain the recommended next steps, including self-care tips, when to see a doctor, and potential tests a doctor might consider.
+4.  **An important, clearly-worded disclaimer.** Make sure the user understands this is not a substitute for professional medical advice.
+
+Here is the patient's information:
 * First Name: {{{firstName}}}
 * Last Name: {{{lastName}}}
-* Date of Birth: {{{dateOfBirth}}}
-* Gender: {{{gender}}}
-* Phone Number: {{{phoneNumber}}}
-* Email: {{{email}}}
 * Medical History: {{{medicalHistory}}}
-* Current Medications: {{{currentMedications}}}
-* Known Allergies: {{{knownAllergies}}}
+* Main Concern: {{{mainConcern}}}
+* Symptoms: {{{detailedSymptomsDescription}}}
+* Vitals: Temperature {{{temperature}}}°F, Heart Rate {{{heartRate}}}bpm, Blood Pressure {{{bloodPressureSystolic}}}/{{{bloodPressureDiastolic}}}, O2 Saturation {{{oxygenSaturation}}}%
 
-Symptoms & Vital Signs:
-* Main Concern/Primary Symptom: {{{mainConcern}}}
-* Detailed Symptoms Description: {{{detailedSymptomsDescription}}}
-* Duration of Symptoms: {{{durationSymptoms}}}
-* Severity Level (1-10): {{{severityLevel}}}
-* Temperature (°F): {{{temperature}}}
-* Heart Rate (bpm): {{{heartRate}}}
-* Respiratory Rate: {{{respiratoryRate}}}
-* Blood Pressure (Systolic/Diastolic): {{{bloodPressureSystolic}}}/{{{bloodPressureDiastolic}}}
-* Oxygen Saturation (%): {{{oxygenSaturation}}}
-* Additional Notes: {{{additionalNotes}}}
-
-Output Format:
-## Patient Medical Assessment
-
-### 1. Probable Diagnosis / Differential Diagnoses
-* **[Diagnosis 1]:** [Brief justification based on symptoms and vital signs.]
-* **[Diagnosis 2 (if applicable)]:** [Brief justification.]
-* *(Continue as needed)*
-
----
-
-### 2. Risk Assessment
-* **Immediate Risk:** [Assess immediate severity, e.g., "Low," "Moderate," "High," with reasons.]
-* **Short-Term Risk:** [Potential complications, progression, or need for follow-up.]
-
----
-
-### 3. Recommended Next Steps & Advice
-* **Professional Medical Attention:** [e.g., "Consult a doctor within 24 hours," "Seek emergency medical care immediately," "Schedule an appointment at your convenience."]
-* **Immediate Self-Care (if applicable):** [e.g., "Rest, stay hydrated," "Monitor temperature."]
-* **Relevant Tests/Investigations:** [e.g., "Blood tests (CBC, CRP)," "Urinalysis," "Imaging (X-ray, Ultrasound)."]
-* **General Symptom Management:** [e.g., "Over-the-counter pain relievers," "Warm compresses."]
-
----
-
-### 4. Important Disclaimer
-**This AI assessment is for informational purposes only and does not substitute professional medical advice, diagnosis, or treatment. Always consult with a qualified healthcare provider for any health concerns or before making any decisions related to your health.**`,
+Remember to weave these points into a single, cohesive, and natural-sounding response.`,
 });
 
 const assessRiskAndGiveAdviceFlow = ai.defineFlow(
@@ -124,4 +82,3 @@ const assessRiskAndGiveAdviceFlow = ai.defineFlow(
     return output!;
   }
 );
-
