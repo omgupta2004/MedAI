@@ -43,7 +43,7 @@ export default function DiagnosisPage() {
     <div className="flex flex-col min-h-screen bg-background">
       <AppHeader />
       <main className="flex-1 container mx-auto p-4 md:p-8 space-y-8">
-        <PatientForm onSubmit={handleFormSplit} isLoading={isLoading} />
+        <PatientForm onSubmit={handleFormSubmit} isLoading={isLoading} />
         <div ref={resultsRef}>
           {result && <DiagnosisResult data={result} />}
         </div>
