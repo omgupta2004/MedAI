@@ -93,7 +93,7 @@ export function PatientForm({ onSubmit, isLoading }: PatientFormProps) {
                   <FormItem><FormLabel>Phone Number</FormLabel><FormControl><Input placeholder="e.g., 555-123-4567" {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="email" render={({ field }) => (
-                  <FormItem><FormLabel>Email Address</FormLabel><FormControl><Input placeholder="john.doe@example.com" {...field} /></FormControl><FormMessage /></FormMessage>
+                  <FormItem><FormLabel>Email Address</FormLabel><FormControl><Input placeholder="john.doe@example.com" {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
               </div>
             </div>
@@ -109,7 +109,7 @@ export function PatientForm({ onSubmit, isLoading }: PatientFormProps) {
                     <FormItem><FormLabel>Current Medications</FormLabel><FormControl><Textarea placeholder="e.g., Lisinopril 10mg" {...field} /></FormControl><FormDescription>Include dosage and frequency.</FormDescription><FormMessage /></FormItem>
                   )} />
                   <FormField control={form.control} name="knownAllergies" render={({ field }) => (
-                    <FormItem><FormLabel>Known Allergies</FormLabel><FormControl><Textarea placeholder="e.g., Penicillin, Peanuts" {...field} /></FormControl><FormDescription>Include medication and food allergies.</FormDescription><FormMessage /></FormMessage>
+                    <FormItem><FormLabel>Known Allergies</FormLabel><FormControl><Textarea placeholder="e.g., Penicillin, Peanuts" {...field} /></FormControl><FormDescription>Include medication and food allergies.</FormDescription><FormMessage /></FormItem>
                   )} />
                </div>
             </div>
