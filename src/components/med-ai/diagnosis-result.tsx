@@ -3,17 +3,23 @@ import type { AssessRiskAndGiveAdviceOutput } from "@/ai/flows/assess-risk-and-g
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { AlertTriangle, BookMarked, Printer, ShieldCheck, Stethoscope } from "lucide-react";
+import { AlertTriangle, BookMarked, HeartPulse, Printer, ShieldCheck, Stethoscope } from "lucide-react";
 import { ResultSection } from "./result-section";
+import type { z } from "zod";
+import type { formSchema } from "@/lib/schemas";
+import { VitalsChart } from "./vitals-chart";
 
 interface DiagnosisResultProps {
   data: AssessRiskAndGiveAdviceOutput;
+  vitals: z.infer<typeof formSchema>;
 }
 
-export function DiagnosisResult({ data }: DiagnosisResultProps) {
+export function DiagnosisResult({ data, vitals }: DiagnosisResultProps) {
   const handlePrint = () => {
     window.print();
   };
+
+  const hasVitals = vitals.temperature || vitals.heartRate || vitals.bloodPressureSystolic || vitals.oxygenSaturation;
 
   return (
     <Card className="w-full animate-in fade-in duration-500 printable-area">
@@ -44,6 +50,18 @@ export function DiagnosisResult({ data }: DiagnosisResultProps) {
           title="Risk Assessment"
           content={data.riskAssessment}
         />
+        
+        {hasVitals && (
+            <ResultSection
+            icon={<HeartPulse className="text-primary" />}
+            title="Vital Signs Overview"
+            content=""
+            >
+                <div className="pl-11 pt-4">
+                    <VitalsChart vitals={vitals} />
+                </div>
+            </ResultSection>
+        )}
 
         <ResultSection
           icon={<BookMarked className="text-primary" />}
