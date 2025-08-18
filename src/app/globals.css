@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -88,7 +89,7 @@ body {
 }
 
 @media print {
-  body * {
+  body {
     visibility: hidden;
   }
   .printable-area, .printable-area * {
@@ -99,5 +100,12 @@ body {
     left: 0;
     top: 0;
     width: 100%;
+    height: auto;
+    float: none;
+    background-color: white;
+    box-shadow: none;
+  }
+  .print-hidden {
+    display: none;
   }
 }

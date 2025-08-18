@@ -1,3 +1,4 @@
+
 import type { AssessRiskAndGiveAdviceOutput } from "@/ai/flows/assess-risk-and-give-advice";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -15,10 +16,10 @@ export function DiagnosisResult({ data }: DiagnosisResultProps) {
   };
 
   return (
-    <Card className="w-full animate-in fade-in duration-500">
+    <Card className="w-full animate-in fade-in duration-500 printable-area">
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="font-headline text-2xl">Your MedAi Consult Results</CardTitle>
-        <Button variant="outline" size="icon" onClick={handlePrint} className="print:hidden">
+        <Button variant="outline" size="icon" onClick={handlePrint} className="print-hidden">
           <Printer className="h-4 w-4" />
           <span className="sr-only">Print Results</span>
         </Button>
