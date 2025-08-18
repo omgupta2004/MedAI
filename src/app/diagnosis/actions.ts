@@ -10,7 +10,9 @@ export async function getAIDiagnosis(
 ): Promise<{ success: boolean; data?: AssessRiskAndGiveAdviceOutput; error?: string }> {
   const parsed = formSchema.safeParse(values);
   if (!parsed.success) {
-    return { success: false, error: 'Invalid input.' };
+    // Manually construct an error message if parsing fails
+    const errorMessage = parsed.error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', ');
+    return { success: false, error: `Invalid input: ${errorMessage}` };
   }
 
   const inputForAI = {
@@ -25,6 +27,7 @@ export async function getAIDiagnosis(
     bloodPressureDiastolic: parsed.data.bloodPressureDiastolic || 'Not provided',
     oxygenSaturation: parsed.data.oxygenSaturation || 'Not provided',
     additionalNotes: parsed.data.additionalNotes || 'Not provided',
+    detailedSymptomsDescription: parsed.data.detailedSymptomsDescription || 'Not provided',
   };
 
   try {

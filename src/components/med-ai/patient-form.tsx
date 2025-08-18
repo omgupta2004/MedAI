@@ -4,8 +4,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
-import { format } from "date-fns";
-import { CalendarIcon, ClipboardPen, HeartPulse, Loader2, Microscope, Stethoscope, StickyNote } from "lucide-react";
+import { ClipboardPen, HeartPulse, Loader2, Microscope, Stethoscope, StickyNote } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -22,11 +21,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { formSchema } from "@/lib/schemas";
 import { Separator } from "@/components/ui/separator";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Calendar } from "@/components/ui/calendar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
-import { cn } from "@/lib/utils";
+import { InteractiveBodyMap } from "./interactive-body-map";
 
 
 interface PatientFormProps {
@@ -48,6 +45,7 @@ export function PatientForm({ onSubmit, isLoading }: PatientFormProps) {
       currentMedications: "",
       knownAllergies: "",
       mainConcern: "",
+      symptomAreas: [],
       detailedSymptomsDescription: "",
       durationSymptoms: "",
       severityLevel: "5",
@@ -126,6 +124,27 @@ export function PatientForm({ onSubmit, isLoading }: PatientFormProps) {
               <FormField control={form.control} name="mainConcern" render={({ field }) => (
                 <FormItem><FormLabel>Main Concern / Primary Symptom</FormLabel><FormControl><Input placeholder="e.g., Severe headache" {...field} /></FormControl><FormMessage /></FormItem>
               )} />
+              
+              <FormField
+                control={form.control}
+                name="symptomAreas"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Location of Symptoms</FormLabel>
+                    <FormControl>
+                      <InteractiveBodyMap
+                        selectedParts={field.value}
+                        onBodyPartChange={field.onChange}
+                      />
+                    </FormControl>
+                    <FormDescription>
+                      Click on the body parts where you are experiencing symptoms.
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
               <FormField control={form.control} name="detailedSymptomsDescription" render={({ field }) => (
                 <FormItem><FormLabel>Detailed Symptoms Description</FormLabel><FormControl><Textarea placeholder="Describe your symptoms in detail..." {...field} /></FormControl><FormMessage /></FormItem>
               )} />
