@@ -66,7 +66,7 @@ export default function HomePage() {
               <p className="mt-2 text-muted-foreground">Key features that make MedAi Consult a reliable health companion.</p>
             </div>
             <div className="grid md:grid-cols-3 gap-8">
-              <Card>
+              <Card className="transition-transform duration-300 ease-in-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:rotate-1">
                 <CardHeader className="items-center">
                   <div className="p-3 bg-primary/10 rounded-full">
                     <Lightbulb className="h-8 w-8 text-primary" />
@@ -77,7 +77,7 @@ export default function HomePage() {
                   Our advanced AI analyzes your symptoms against a vast medical database to provide potential diagnoses.
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="transition-transform duration-300 ease-in-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:rotate-1">
                 <CardHeader className="items-center">
                   <div className="p-3 bg-primary/10 rounded-full">
                     <ShieldCheck className="h-8 w-8 text-primary" />
@@ -88,7 +88,7 @@ export default function HomePage() {
                   Understand the potential severity and risks associated with your symptoms for better next steps.
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="transition-transform duration-300 ease-in-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:rotate-1">
                 <CardHeader className="items-center">
                   <div className="p-3 bg-primary/10 rounded-full">
                     <HeartPulse className="h-8 w-8 text-primary" />
