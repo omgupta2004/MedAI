@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview An AI flow that assesses patient risk and provides advice.
@@ -21,7 +22,6 @@ const AssessRiskAndGiveAdviceInputSchema = z.object({
   currentMedications: z.string().describe('The current medications of the patient.'),
   knownAllergies: z.string().describe('The known allergies of the patient.'),
   mainConcern: z.string().describe('The main concern/primary symptom of the patient.'),
-  symptomAreas: z.array(z.string()).describe("A list of body areas where the patient is experiencing symptoms."),
   detailedSymptomsDescription: z.string().describe('A detailed description of the patient\'s symptoms.'),
   durationSymptoms: z.string().describe('The duration of the patient\'s symptoms.'),
   severityLevel: z.string().describe('The severity level of the patient\'s symptoms (1-10).'),
@@ -66,7 +66,6 @@ Here is the patient's information:
 * Last Name: {{{lastName}}}
 * Medical History: {{{medicalHistory}}}
 * Main Concern: {{{mainConcern}}}
-* Symptom Areas: {{#each symptomAreas}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}
 * Symptoms Description: {{{detailedSymptomsDescription}}}
 * Vitals: Temperature {{{temperature}}}°F, Heart Rate {{{heartRate}}}bpm, Blood Pressure {{{bloodPressureSystolic}}}/{{{bloodPressureDiastolic}}}, O2 Saturation {{{oxygenSaturation}}}%
 
