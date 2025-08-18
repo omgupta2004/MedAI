@@ -6,11 +6,11 @@ import { Stethoscope, Lightbulb, ShieldCheck, HeartPulse } from 'lucide-react';
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <header className="bg-background text-primary-foreground shadow-md">
+      <header className="bg-primary text-primary-foreground shadow-md">
         <div className="container mx-auto flex items-center justify-between p-4">
           <div className="flex items-center gap-3">
-            <Stethoscope className="h-8 w-8 text-primary" />
-            <h1 className="text-2xl font-bold tracking-tight text-primary font-headline">
+            <Stethoscope className="h-8 w-8 text-white" />
+            <h1 className="text-2xl font-bold tracking-tight text-white font-headline">
               MedAi Consult
             </h1>
           </div>
@@ -24,7 +24,7 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-secondary py-20">
+        <section className="bg-primary/10 py-20">
           <div className="container mx-auto text-center">
             <h2 className="text-4xl font-bold text-primary font-headline md:text-5xl">
               Intelligent Health Insights at Your Fingertips
@@ -44,7 +44,7 @@ export default function HomePage() {
         <section id="about" className="py-20">
           <div className="container mx-auto grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <img data-ai-hint="medical team" src="https://placehold.co/600x400.png" alt="About MedAi Consult" className="rounded-lg shadow-lg" />
+              <img data-ai-hint="doctor ai" src="https://png.pngtree.com/png-vector/20231215/ourmid/pngtree-doctor-doctor-ai-element-three-dimensional-button-free-pattern-png-image_11355731.png" alt="About MedAi Consult" className="rounded-lg shadow-lg" />
             </div>
             <div>
               <h3 className="text-3xl font-bold text-primary font-headline">About MedAi Consult</h3>
@@ -59,7 +59,7 @@ export default function HomePage() {
         </section>
 
         {/* Features Section */}
-        <section id="features" className="bg-secondary py-20">
+        <section id="features" className="bg-primary/10 py-20">
           <div className="container mx-auto">
             <div className="text-center mb-12">
               <h3 className="text-3xl font-bold text-primary font-headline">Why Choose Us?</h3>
