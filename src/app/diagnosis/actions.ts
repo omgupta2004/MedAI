@@ -4,6 +4,8 @@
 import { assessRiskAndGiveAdvice, type AssessRiskAndGiveAdviceOutput } from '@/ai/flows/assess-risk-and-give-advice';
 import { formSchema } from '@/lib/schemas';
 import type { z } from 'zod';
+import { auth, db } from '@/lib/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
 export async function getAIDiagnosis(
   values: z.infer<typeof formSchema>
@@ -29,6 +31,22 @@ export async function getAIDiagnosis(
 
   try {
     const result = await assessRiskAndGiveAdvice(inputForAI);
+
+    const currentUser = auth.currentUser;
+    if (currentUser) {
+        try {
+            await addDoc(collection(db, "assessments"), {
+                userId: currentUser.uid,
+                formData: parsed.data,
+                aiResult: result,
+                createdAt: serverTimestamp()
+            });
+        } catch (dbError) {
+            console.error("Error saving assessment to Firestore:", dbError);
+            // We can decide if this should be a critical error. For now, we'll just log it.
+        }
+    }
+
     return { success: true, data: result };
   } catch (error) {
     console.error('Error getting AI diagnosis:', error);
