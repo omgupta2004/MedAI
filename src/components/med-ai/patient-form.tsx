@@ -97,7 +97,7 @@ export function PatientForm({ onSubmit, isLoading }: PatientFormProps) {
                   <FormItem><FormLabel>Phone Number</FormLabel><FormControl><Input placeholder="e.g., 555-123-4567" {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="email" render={({ field }) => (
-                  <FormItem><FormLabel>Email Address</FormLabel><FormControl><Input placeholder="john.doe@example.com" {...field} /></FormControl><FormMessage /></FormItem>
+                  <FormItem><FormLabel>Email Address</FormLabel><FormControl><Input placeholder="john.doe@example.com" {...field} /></FormControl><FormMessage /></FormMessage>
                 )} />
               </div>
             </div>
@@ -125,44 +125,45 @@ export function PatientForm({ onSubmit, isLoading }: PatientFormProps) {
                 <FormItem><FormLabel>Main Concern / Primary Symptom</FormLabel><FormControl><Input placeholder="e.g., Severe headache" {...field} /></FormControl><FormMessage /></FormItem>
               )} />
               
-              <FormField
-                control={form.control}
-                name="symptomAreas"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Location of Symptoms</FormLabel>
-                    <FormControl>
-                      <InteractiveBodyMap
-                        selectedParts={field.value}
-                        onBodyPartChange={field.onChange}
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      Click on the body parts where you are experiencing symptoms.
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div className="grid md:grid-cols-2 gap-8 items-start">
+                <div className="space-y-4">
+                    <FormField
+                        control={form.control}
+                        name="symptomAreas"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Location of Symptoms</FormLabel>
+                            <FormControl>
+                            <InteractiveBodyMap
+                                selectedParts={field.value}
+                                onBodyPartChange={field.onChange}
+                            />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                </div>
 
-              <FormField control={form.control} name="detailedSymptomsDescription" render={({ field }) => (
-                <FormItem><FormLabel>Detailed Symptoms Description</FormLabel><FormControl><Textarea placeholder="Describe your symptoms in detail..." {...field} /></FormControl><FormMessage /></FormItem>
-              )} />
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <FormField control={form.control} name="durationSymptoms" render={({ field }) => (
-                  <FormItem><FormLabel>Duration of Symptoms</FormLabel><FormControl><Input placeholder="e.g., 3 days" {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                <FormField control={form.control} name="severityLevel" render={({ field }) => (
-                  <FormItem><FormLabel>Severity Level (1-10)</FormLabel>
-                    <FormControl>
-                      <div className="flex items-center gap-4">
-                        <Slider defaultValue={[5]} min={1} max={10} step={1} onValueChange={(value) => field.onChange(String(value[0]))} />
-                        <span className="font-bold text-lg text-primary w-8 text-center">{field.value}</span>
-                      </div>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )} />
+                <div className="space-y-4">
+                    <FormField control={form.control} name="detailedSymptomsDescription" render={({ field }) => (
+                        <FormItem><FormLabel>Detailed Symptoms Description</FormLabel><FormControl><Textarea placeholder="Describe your symptoms in detail..." {...field} rows={6} /></FormControl><FormMessage /></FormItem>
+                    )} />
+                    <FormField control={form.control} name="durationSymptoms" render={({ field }) => (
+                        <FormItem><FormLabel>Duration of Symptoms</FormLabel><FormControl><Input placeholder="e.g., 3 days" {...field} /></FormControl><FormMessage /></FormItem>
+                    )} />
+                    <FormField control={form.control} name="severityLevel" render={({ field }) => (
+                        <FormItem><FormLabel>Severity Level (1-10)</FormLabel>
+                            <FormControl>
+                            <div className="flex items-center gap-4">
+                                <Slider defaultValue={[5]} min={1} max={10} step={1} onValueChange={(value) => field.onChange(String(value[0]))} />
+                                <span className="font-bold text-lg text-primary w-8 text-center">{field.value}</span>
+                            </div>
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )} />
+                </div>
               </div>
             </div>
 
