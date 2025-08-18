@@ -22,7 +22,7 @@ export default function HomePage() {
               MedAi Consult uses cutting-edge AI to analyze your symptoms and provide preliminary medical assessments. Get the information you need, right when you need it.
             </p>
             <Link href="/diagnosis">
-              <Button size="lg" className="mt-8">
+              <Button size="lg" className="mt-8 transition-transform duration-300 ease-in-out hover:scale-110">
                 Start Your Assessment
               </Button>
             </Link>
@@ -33,7 +33,7 @@ export default function HomePage() {
         <section id="about" className="py-20">
           <div className="container mx-auto grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <img data-ai-hint="doctor ai" src="https://png.pngtree.com/png-vector/20231215/ourmid/pngtree-doctor-doctor-ai-element-three-dimensional-button-free-pattern-png-image_11355731.png" alt="About MedAi Consult" className="rounded-lg shadow-lg" />
+              <img data-ai-hint="doctor ai" src="https://png.pngtree.com/png-vector/20231215/ourmid/pngtree-doctor-doctor-ai-element-three-dimensional-button-free-pattern-png-image_11355731.png" alt="About MedAi Consult" className="rounded-lg shadow-lg transition-transform duration-300 ease-in-out hover:scale-105" />
             </div>
             <div>
               <h3 className="text-3xl font-bold text-primary font-headline">About MedAi Consult</h3>
@@ -55,7 +55,7 @@ export default function HomePage() {
               <p className="mt-2 text-muted-foreground">Key features that make MedAi Consult a reliable health companion.</p>
             </div>
             <div className="grid md:grid-cols-3 gap-8">
-              <Card className="transition-transform duration-300 ease-in-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:rotate-1">
+              <Card className="transition-all duration-300 ease-in-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl">
                 <CardHeader className="items-center">
                   <div className="p-3 bg-primary/10 rounded-full">
                     <Lightbulb className="h-8 w-8 text-primary" />
@@ -66,7 +66,7 @@ export default function HomePage() {
                   Our advanced AI analyzes your symptoms against a vast medical database to provide potential diagnoses.
                 </CardContent>
               </Card>
-              <Card className="transition-transform duration-300 ease-in-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:rotate-1">
+              <Card className="transition-all duration-300 ease-in-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl">
                 <CardHeader className="items-center">
                   <div className="p-3 bg-primary/10 rounded-full">
                     <ShieldCheck className="h-8 w-8 text-primary" />
@@ -77,7 +77,7 @@ export default function HomePage() {
                   Understand the potential severity and risks associated with your symptoms for better next steps.
                 </CardContent>
               </Card>
-              <Card className="transition-transform duration-300 ease-in-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:rotate-1">
+              <Card className="transition-all duration-300 ease-in-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl">
                 <CardHeader className="items-center">
                   <div className="p-3 bg-primary/10 rounded-full">
                     <HeartPulse className="h-8 w-8 text-primary" />
@@ -101,27 +101,27 @@ export default function HomePage() {
             </div>
             <div className="grid md:grid-cols-3 gap-8 text-center relative">
               {/* Dashed line connector for desktop */}
-              <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5">
+              <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5 -translate-y-8">
                   <svg width="100%" height="100%">
                       <line x1="16.66%" y1="0" x2="83.33%" y2="0" stroke="hsl(var(--border))" strokeWidth="2" strokeDasharray="8 8"/>
                   </svg>
               </div>
               <div className="flex flex-col items-center gap-4 relative">
-                <div className="p-4 bg-primary/10 rounded-full z-10 border-4 border-background">
+                <div className="p-4 bg-primary/10 rounded-full z-10 border-4 border-background transition-transform duration-300 ease-in-out hover:scale-125">
                   <ListChecks className="h-10 w-10 text-primary" />
                 </div>
                 <h4 className="text-xl font-semibold">1. Provide Details</h4>
                 <p className="text-muted-foreground">Fill out our comprehensive and secure form with your symptoms and medical history.</p>
               </div>
               <div className="flex flex-col items-center gap-4 relative">
-                <div className="p-4 bg-primary/10 rounded-full z-10 border-4 border-background">
+                <div className="p-4 bg-primary/10 rounded-full z-10 border-4 border-background transition-transform duration-300 ease-in-out hover:scale-125">
                   <BotMessageSquare className="h-10 w-10 text-primary" />
                 </div>
                 <h4 className="text-xl font-semibold">2. AI Analysis</h4>
                 <p className="text-muted-foreground">Our advanced AI analyzes your information against a vast medical database.</p>
               </div>
               <div className="flex flex-col items-center gap-4 relative">
-                <div className="p-4 bg-primary/10 rounded-full z-10 border-4 border-background">
+                <div className="p-4 bg-primary/10 rounded-full z-10 border-4 border-background transition-transform duration-300 ease-in-out hover:scale-125">
                   <FileText className="h-10 w-10 text-primary" />
                 </div>
                 <h4 className="text-xl font-semibold">3. Get Results</h4>
@@ -139,7 +139,7 @@ export default function HomePage() {
               <p className="mt-2 text-muted-foreground">Real stories from people we've helped.</p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card>
+              <Card className="transition-all duration-300 ease-in-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl">
                 <CardHeader>
                   <div className="flex items-center gap-4">
                     <Avatar>
@@ -163,7 +163,7 @@ export default function HomePage() {
                   <p className="text-muted-foreground">"MedAi Consult gave me clarity when I was worried about my symptoms. The assessment was thorough and easy to understand. Highly recommended!"</p>
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="transition-all duration-300 ease-in-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl">
                 <CardHeader>
                   <div className="flex items-center gap-4">
                     <Avatar>
@@ -187,7 +187,7 @@ export default function HomePage() {
                   <p className="text-muted-foreground">"An incredible tool. I felt empowered with information before even speaking to a doctor. It helped me ask the right questions."</p>
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="transition-all duration-300 ease-in-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl">
                  <CardHeader>
                   <div className="flex items-center gap-4">
                     <Avatar>
@@ -223,7 +223,7 @@ export default function HomePage() {
               Don't wait. Get the insights you need to make informed decisions about your well-being. Our AI-powered assessment is secure, private, and ready when you are.
             </p>
             <Link href="/diagnosis">
-              <Button size="lg" className="mt-8">
+              <Button size="lg" className="mt-8 transition-transform duration-300 ease-in-out hover:scale-110">
                 Start Your Free Assessment Now
               </Button>
             </Link>
