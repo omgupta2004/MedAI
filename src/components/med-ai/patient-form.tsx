@@ -22,6 +22,7 @@ import { formSchema } from "@/lib/schemas";
 import { Separator } from "@/components/ui/separator";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
+import { InteractiveBodyMap } from "./interactive-body-map";
 
 interface PatientFormProps {
   onSubmit: (values: z.infer<typeof formSchema>) => void;
@@ -42,7 +43,7 @@ export function PatientForm({ onSubmit, isLoading }: PatientFormProps) {
       currentMedications: "",
       knownAllergies: "",
       mainConcern: "",
-      detailedSymptomsDescription: "",
+      detailedSymptomsDescription: [],
       durationSymptoms: "",
       severityLevel: "5",
       temperature: "",
@@ -123,7 +124,17 @@ export function PatientForm({ onSubmit, isLoading }: PatientFormProps) {
               
               <div className="space-y-4">
                   <FormField control={form.control} name="detailedSymptomsDescription" render={({ field }) => (
-                      <FormItem><FormLabel>Detailed Symptoms Description</FormLabel><FormControl><Textarea placeholder="Describe your symptoms in detail..." {...field} rows={6} /></FormControl><FormMessage /></FormItem>
+                      <FormItem>
+                        <FormLabel>Detailed Symptoms Description</FormLabel>
+                        <FormControl>
+                          <InteractiveBodyMap
+                            value={field.value}
+                            onChange={field.onChange}
+                          />
+                        </FormControl>
+                        <FormDescription>Click on the body parts where you feel symptoms.</FormDescription>
+                        <FormMessage />
+                      </FormItem>
                   )} />
                   <FormField control={form.control} name="durationSymptoms" render={({ field }) => (
                       <FormItem><FormLabel>Duration of Symptoms</FormLabel><FormControl><Input placeholder="e.g., 3 days" {...field} /></FormControl><FormMessage /></FormItem>

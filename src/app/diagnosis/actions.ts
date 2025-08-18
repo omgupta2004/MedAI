@@ -27,7 +27,9 @@ export async function getAIDiagnosis(
     bloodPressureDiastolic: parsed.data.bloodPressureDiastolic || 'Not provided',
     oxygenSaturation: parsed.data.oxygenSaturation || 'Not provided',
     additionalNotes: parsed.data.additionalNotes || 'Not provided',
-    detailedSymptomsDescription: parsed.data.detailedSymptomsDescription || 'Not provided',
+    detailedSymptomsDescription: (parsed.data.detailedSymptomsDescription && parsed.data.detailedSymptomsDescription.length > 0) 
+      ? parsed.data.detailedSymptomsDescription.join(', ') 
+      : 'Not provided',
   };
 
   try {

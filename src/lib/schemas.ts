@@ -11,7 +11,7 @@ export const formSchema = z.object({
   currentMedications: z.string().optional(),
   knownAllergies: z.string().optional(),
   mainConcern: z.string().min(1, { message: "This field is required." }),
-  detailedSymptomsDescription: z.string().optional(),
+  detailedSymptomsDescription: z.array(z.string()).optional(),
   durationSymptoms: z.string().min(1, { message: "This field is required." }),
   severityLevel: z.string().min(1, { message: "Severity level (1-10) is required." }),
   temperature: z.string().optional(),
