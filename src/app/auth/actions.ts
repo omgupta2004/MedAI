@@ -35,6 +35,9 @@ export async function signUp(
     );
     return { success: true };
   } catch (error: any) {
+    if (error.code === 'auth/operation-not-allowed') {
+        return { success: false, error: "Sign-up is not enabled. Please enable Email/Password sign-in in the Firebase console." };
+    }
     return { success: false, error: error.message };
   }
 }
